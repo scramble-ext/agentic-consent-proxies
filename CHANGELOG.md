@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Edge Proxy 1.2.1 docs: an account with allowed audiences needs `EDGE_PROXY_TOKEN_PARAMS=audience=<value>`,
+  which ScrambleID gives you. Troubleshooting now explains `invalid_target` and `invalid_scope`.
 - ScrambleID Edge Proxy 1.2.1: Each consent token is now spent once at ScrambleID, so it works once across every proxy: the `decisions` account needs the scope `consent.spend`. The start log shows the key thumbprint and warns when `EDGE_PROXY_KEY_ID` is another key's thumbprint. Node 24.24.0.
 - README: the edge proxy image is only on its release pages. Removed the note that it is also on
   GitHub Container Registry, which customers cannot pull from.

@@ -30,7 +30,7 @@ credentials. The scopes asked for come from the features: `policy.sync` and `con
 | `EDGE_PROXY_TOKEN_URL` | required | Your service account's token endpoint. |
 | `EDGE_PROXY_CLIENT_ID` | required | The service account. |
 | `EDGE_PROXY_AUTH_MECHANISM` | required | `oidc_pvt_key_jwt` or `oidc_client_creds`. |
-| `EDGE_PROXY_TOKEN_PARAMS` | | Extra token request fields, if your issuer needs them: URL-encoded `name=value` pairs joined by `&`. Never a secret. Cannot set `grant_type`, `client_id`, `client_secret`, `client_assertion*` or `scope`. |
+| `EDGE_PROXY_TOKEN_PARAMS` | | Extra token request fields, if your issuer needs them: URL-encoded `name=value` pairs joined by `&`. Never a secret. Cannot set `grant_type`, `client_id`, `client_secret`, `client_assertion*` or `scope`. A ScrambleID account with allowed audiences needs `audience=` one of them (ScrambleID gives you the value), else `400 (invalid_target)`. |
 
 #### `oidc_pvt_key_jwt`
 Signed assertion (`private_key_jwt`). The public key is registered at the issuer.

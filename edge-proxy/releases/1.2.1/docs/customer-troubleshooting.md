@@ -55,6 +55,8 @@ docker logs edge-proxy | grep -i "Invalid configuration\|cannot be read\|lacks\|
 | `event stream answered 401 (TOKEN_EXPIRED)` | The token expired. It renews and reconnects by itself. |
 | `event stream answered 401` or `403`, `token request answered 400/401/403` (`refused: true`) | The account was refused: wrong key, JWKS, issuer, audience or scope. Retries slow to one every 10 minutes (`stream.nextRetryAt`). After the fix, **restart the proxy** to connect at once. |
 | `token request answered 401 (invalid_client)` | Usually the loaded key is not the one registered on the service account. Compare `keyThumbprint` in the `edge proxy started` line with the key's `kid` on the service account. If they differ, register the matching public key or mount the right private key, then restart. |
+| `token request answered 400 (invalid_target)` | The account lists allowed audiences and the request named none of them. Set `EDGE_PROXY_TOKEN_PARAMS=audience=<value>` with the value ScrambleID gave you, then restart. |
+| `token request answered 400 (invalid_scope)` | The account lacks the scope of a feature that is on. `decisions` needs `policy.sync` and, from 1.2.1, `consent.spend`. `callbacks` needs `consent.outcome.read`. Ask ScrambleID to add it, or turn the feature off. |
 | `EDGE_PROXY_KEY_ID is not this key's thumbprint` | `EDGE_PROXY_KEY_ID` names another key. Fix the key file or the setting, as in the row above. |
 | `event stream answered 403 (FORBIDDEN)` | The account lacks the scope of a feature. |
 | TLS errors | A corporate CA: mount it and set `NODE_EXTRA_CA_CERTS` (deployment §10). |

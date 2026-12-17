@@ -36,7 +36,7 @@ are needed.
 |---|---|
 | Container image (tarball on the release page) + its checksum | The host, Docker, and firewall rules |
 | `EDGE_PROXY_SERVER_URL` | The proxy's service account, and its private key (`secrets/private.pem`) |
-| `EDGE_PROXY_TOKEN_URL`, `EDGE_PROXY_TOKEN_ISSUER` | Your gateway's JWKS URL (`decisions`) |
+| `EDGE_PROXY_TOKEN_URL`, `EDGE_PROXY_TOKEN_ISSUER`, the token audience if your account needs one | Your gateway's JWKS URL (`decisions`) |
 | The pinned image version to run | Your callback allow list (`callbacks`) |
 | | Running and operating the container |
 
@@ -99,8 +99,10 @@ cp edge-proxy/releases/$VERSION/deploy/docker-compose.yml  /opt/edge-proxy/docke
 cp edge-proxy/releases/$VERSION/deploy/.env.example        /opt/edge-proxy/.env
 ```
 
-If ScrambleID sent you a delivery bundle, use its `docker-compose.yml` and `.env` instead. They are
-already filled in for your organization.
+If ScrambleID sent you a delivery bundle, use its `docker-compose.yml` and `.env` instead. ScrambleID's
+settings are filled in for your organization. You still set `EDGE_PROXY_BIND_IP`, `EDGE_PROXY_JWKS_URL`
+(`decisions`), `EDGE_PROXY_CALLBACK_ALLOWED_HOSTS` (`callbacks`), and `EDGE_PROXY_CLIENT_ID` if it
+says `REPLACE_CLIENT_ID`. Its `README.txt` lists them.
 
 ---
 
@@ -140,6 +142,8 @@ Always set:
 - `EDGE_PROXY_FEATURES` — `decisions`, `callbacks` or `decisions,callbacks`.
 - `EDGE_PROXY_SERVER_URL`, `EDGE_PROXY_TOKEN_URL`, `EDGE_PROXY_CLIENT_ID`,
   `EDGE_PROXY_AUTH_MECHANISM`.
+- `EDGE_PROXY_TOKEN_PARAMS=audience=<value>` when ScrambleID gives you a token audience. An account
+  with allowed audiences refuses a token request without one.
 - `EDGE_PROXY_BIND_IP` — the internal IP your gateway reaches (`decisions`), or `127.0.0.1`.
 
 Per feature:
