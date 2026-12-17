@@ -101,8 +101,8 @@ cp edge-proxy/releases/$VERSION/deploy/.env.example        /opt/edge-proxy/.env
 
 If ScrambleID sent you a delivery bundle, use its `docker-compose.yml` and `.env` instead. ScrambleID's
 settings are filled in for your organization. You still set `EDGE_PROXY_BIND_IP`, `EDGE_PROXY_JWKS_URL`
-(`decisions`), `EDGE_PROXY_CALLBACK_ALLOWED_HOSTS` (`callbacks`), and `EDGE_PROXY_CLIENT_ID` if it
-says `REPLACE_CLIENT_ID`. Its `README.txt` lists them.
+(`decisions`), `EDGE_PROXY_CALLBACK_ALLOWED_HOSTS` (`callbacks`) and `EDGE_PROXY_CLIENT_ID`. Its
+`README.txt` lists them.
 
 ---
 
